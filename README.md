@@ -1,23 +1,20 @@
 # Overview
-Server Eye is a Mod designed for Forge and NeoForge, giving Server Owners the ability to Blacklist Mods via there `modId` to prevent (most) Players with these Mods from joining the Server if they have a blacklisted Mod installed.
-
-## Server Eye is being rewritten!
-Server Eye is currently being rewritten from scratch, so it supports more than one platform. This however does not include the 1.20.1 version of Server Eye, **1.20.1 will only recieve Bug fixes and optimisations.**
+Server Eye is a mod designed for NeoForge and Fabric, giving Server Owner's the ability to blacklist certian mods they do not want to have on there Server via there `modId`.
 
 ## How does this work?
 **Once a Player connects to your Server, the Client will send the Player's Mod list to the Server**, which will the be compared to the Blacklist set in `server_eye-common.toml`. **If a `modId` matches, the Player will be kicked from the Server**, with them being asked to remove the Mod.
 
 ## Best use-case
-### I personally recommend doing this, as it is an ideal outcome.
-**The best use case by far is if your Server is Modded and has a Modpack!** You can just add Server Eye to the Modpack, so Players do not have to install it manually.
+### I personally recommend doing this, it works very well.
+**The best use case for Server Eye by far is if your Server has a Modpkack!** Just add Server Eye to your Modpack, and done. Players now do not need to install it manually.
 
-Then, simply put Server Eye on the Server's end, configure it to match your needs, Blacklist some Mods via there `modId` and you should be good to go.
+Then, simply edit Server Eye's Config (`server_eye.json`) to fit your needs.
 
 ## Heads up!
-**I made this Mod for my Server, and only published it in the hoppes that people may find it useful.** Server Eye is not perfect, but I will try to maintain the Project as best as I can.
+**I made Server Eye for my own Server, and published it in the hopes people may find it useful.** I will maintain the Project to the best of my abilities.
 
 # Configuration
-You can find Server Eye's Config under `Files` > `Config` > `server_eye-common.toml`
+You can find Server Eye's Config under `Files` > `Config` > `server_eye.json`
 
 <details>
 <summary>Blacklisting Mods</summary>
@@ -44,7 +41,7 @@ This Screenshot was taken on NeoForge 1.21.1
 <summary>Whitelisting Players</summary>
 
 ## `whitelistedPlayers`
-`whitelistedPlayers` is a list of Players which will skip the Mod checks that Server Eye does. **This currently only Supports Usernames.**
+`whitelistedPlayers` is a list of Players which will skip all Mod checks by Server Eye.
 ```toml
 # This is how you add Players
 whitelistedPlayers = ["Player1", "Player2"]
@@ -55,16 +52,16 @@ whitelistedPlayers = ["Player1", "Player2"]
 <summary>timeoutSeconds</summary>
 
 ## `timeoutSeconds`
-**`timeoutSeconds` is the Duration where Server Eye waits for the Client to send its Modlist.** If the Modlist is not send in the specified duration, the Player will be kicked for timing out.
+**`timeoutSeconds` is the duration where Server Eye waits for the Client to send its Mod list.** If the Mod list is not send in the specified duration, the Player will be kicked for timing out.
 
-**This feature can be disabled by setting `timeoutSeconds` to `0`**
+**You can disable the timeout system by setting `timeoutSeconds` to `0`**
 </details>
 
 <details>
 <summary>"logOnly" Mode</summary>
 
 ## `logOnly`
-`logOnly` will disable Players being kicked from the Server. If a Player joins with a Blacklisted Mod, it will be logged in the Console.
+`logOnly` will disable Players being kicked from the Server. If a Player joins with a Blacklisted Mod, it will only be logged in the Console.
 </details>
 
 # Commands
@@ -84,9 +81,9 @@ The `/server_eye viewMods` Command allows you to see all the Mods a Player curre
 <summary>reload</summary>
 
 ## `/server_eye reload`
-**This Command only exists for the Forge version.** If you are running a NeoForge Server, NeoForge will automatically apply changes once saved.
-
 The `/server_eye reload` Command will reload Server Eye's Config File, so you do not have to restart the Server when changing the Config.
+
+**The Command is not availible for NeoForge Versions below 2.0.**
 
 </details>
 
@@ -94,7 +91,7 @@ The `/server_eye reload` Command will reload Server Eye's Config File, so you do
 <summary>LuckPerms Integration</summary>
 
 ### LuckPerms Integration
-**LuckPerms Integration is availible for all Server Eye versions above 1.5.**
+**LuckPerms Integration is availible for Server Eye version 1.5 and above!**
 
 ### Giving Permissions (Web-Panel)
 Giving Permissions for a Player or Role within LuckPerms is quite simple, go to a Player or Role you would like edit Command Permissions for, go to the Bottom of the Page, select `Permission` and type "server_eye" in the Textfield.
@@ -111,18 +108,21 @@ Giving Permissions for a Player or Role within LuckPerms is quite simple, go to 
 
 # Q&A
 ### Fabric Support?
-**I have no plans to port this Project to Fabric.** [ClientID](https://modrinth.com/mod/client-id) is an allot better alternative then what I created here. So **if you want something simular for Fabric, use [ClientID](https://modrinth.com/mod/client-id)!**
+**Server Eye as of version 2.0, has Fabric Support for 1.21.1.** If you want an alternative for 1.20.1, I personally recommend using [ClientID](https://modrinth.com/plugin/client-id)!
+
+### Can you port this to Minecraft ...
+**I do not have plans to port Server Eye to any other versions, except the ones currently supported.** However, I may port Server Eye to 1.21.11 and 26.1.
 
 ### Is this Server-Side only?
-**No. there is no known methood to do so for Forge and NeoForge.** You can get more detail below.
+**No, for Server Eye to work properly, it has to be installed on both sides.** You can find more details below.
 
 ### Can you make this a Plugin?
-**Yes, I could.** I can make the Server-side of Server Eye a Plugin. But, it would still need its Client-side to work correctly. **Players would still need to Download the Mod, even if it is a Plugin.**
+**I could, but I do not plans to.** Even if there are methoods to do so without the Client-side of Server Eye, they are not as reliable as a Plugin Mod pair.
 
-Even if there are methoods to do so without the Mod, they are not as reliable as a Plugin Mod pair, **I do not have plans for any kind of Plugin Support.**
+Maybe I'll make a Pumpkin Plugin for Server Eye if its possible.
 
 ### Is Server Eye reliable?
-**Yes, it should be in most cases, but ofcourse, nothing is perfect.** So, you cannot just add this and expect that if you Blacklist Freecam that your Players cannot use it anymore, there are ways to bypass Mods like Server Eye.
+**Yes, Server Eye should be reliable in most cases.** But ofcourse, there are bypasses for mods like this.
 
 # Links
 [![github](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/github_46h.png)](https://github.com/Alexkist/Server-Eye)
