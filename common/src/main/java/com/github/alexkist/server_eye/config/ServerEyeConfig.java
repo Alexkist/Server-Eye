@@ -24,7 +24,7 @@ public final class ServerEyeConfig {
 
         public List<String> whitelistedPlayers = new ArrayList<>();
 
-        public int timeoutSeconds = 10;
+        public int timeoutSeconds = 3;
 
         public boolean logOnly = false;
     }
