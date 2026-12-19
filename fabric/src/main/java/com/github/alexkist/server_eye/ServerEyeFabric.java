@@ -23,11 +23,9 @@ public class ServerEyeFabric implements ModInitializer {
     public void onInitialize() {
         ServerEyeCommon.init();
 
-        // Both payloads travel during the configuration phase; registered on both sides
         PayloadTypeRegistry.configurationS2C().register(ModListRequestPayload.TYPE, ModListRequestPayload.STREAM_CODEC);
         PayloadTypeRegistry.configurationC2S().register(ClientModListPayload.TYPE, ClientModListPayload.STREAM_CODEC);
 
-        // A player is connecting: add the mod list check, or kick right away if their client lacks Server Eye
         ServerConfigurationConnectionEvents.CONFIGURE.register((handler, server) -> {
             if (ServerConfigurationNetworking.canSend(handler, ModListRequestPayload.TYPE)) {
                 handler.addTask(new FabricModListTask(handler));
@@ -36,7 +34,6 @@ public class ServerEyeFabric implements ModInitializer {
             }
         });
 
-        // The client's answer. Runs on a network thread, so hop to the server thread.
         ServerConfigurationNetworking.registerGlobalReceiver(ClientModListPayload.TYPE, (payload, context) -> {
             ServerConfigurationPacketListenerImpl handler = context.networkHandler();
             GameProfile profile = handler.getOwner();
@@ -45,7 +42,6 @@ public class ServerEyeFabric implements ModInitializer {
                     () -> handler.completeTask(ModListCheck.TASK_TYPE)));
         });
 
-        // Clean up if the player disconnects while still on the loading screen
         ServerConfigurationConnectionEvents.DISCONNECT.register((handler, server) -> {
             ModListTimeoutHandler.cancel(handler.getOwner().getId());
             PlayerModListStore.remove(handler.getOwner().getId());

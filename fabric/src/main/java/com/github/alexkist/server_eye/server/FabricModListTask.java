@@ -8,7 +8,6 @@ import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
 
 import java.util.function.Consumer;
 
-/** Holds the player on the loading screen until their mod list has been checked. */
 public record FabricModListTask(ServerConfigurationPacketListenerImpl handler) implements ConfigurationTask {
 
     @Override
