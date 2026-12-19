@@ -1,19 +1,16 @@
 package com.github.alexkist.server_eye.client;
 
-import com.github.alexkist.server_eye.network.ClientModListPayload;
+import com.github.alexkist.server_eye.network.ModListRequestPayload;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking;
 
 public class ServerEyeFabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
-            // Only send if the server has Server Eye (avoids errors on vanilla servers)
-            if (ClientPlayNetworking.canSend(ClientModListPayload.TYPE)) {
-                ClientPlayNetworking.send(ClientModListCollector.createPayload());
-            }
-        });
+        // The server asks for the mod list while we are still on the loading screen: answer it.
+        // Registering this receiver is also what tells the server that Server Eye is installed.
+        ClientConfigurationNetworking.registerGlobalReceiver(ModListRequestPayload.TYPE,
+                (payload, context) -> context.responseSender().sendPacket(ClientModListCollector.createPayload()));
     }
 }
