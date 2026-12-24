@@ -2,10 +2,9 @@
 Server Eye is a mod designed for NeoForge and Fabric, giving Server Owner's the ability to blacklist certian mods they do not want to have on there Server via there `modId`.
 
 ## How does this work?
-**Once a Player connects to your Server, the Client will send the Player's Mod list to the Server**, which will the be compared to the Blacklist set in `server_eye-common.toml`. **If a `modId` matches, the Player will be kicked from the Server**, with them being asked to remove the Mod.
+**Once a Player connects to your Server, the Client will send the Player's Mod list to the Server**, which will the be compared to the Blacklist set in `server_eye.json`. **If a `modId` matches, the Player will be kicked from the Server**, with them being asked to remove the Mod.
 
-## Best use-case
-### I personally recommend doing this, it works very well.
+## Best use-case for Server Eye
 **The best use case for Server Eye by far is if your Server has a Modpkack!** Just add Server Eye to your Modpack, and done. Players now do not need to install it manually.
 
 Then, simply edit Server Eye's Config (`server_eye.json`) to fit your needs.
